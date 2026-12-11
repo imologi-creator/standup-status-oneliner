@@ -21,6 +21,14 @@ if (LINE.length < 1 || LINE.length > 160 || !LINE.trim()) {
   throw new Error(`entry line must be 1-160 chars, got ${LINE.length}`);
 }
 
+// Standup shape check: the line must actually read as a standup —
+// Yesterday / Today / Blocked — not just a joke about standup.
+for (const part of ["Yesterday", "Today", "Blocked"]) {
+  if (!LINE.includes(part)) {
+    throw new Error(`entry line must include standup part: ${part}`);
+  }
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
 chmodSync("/output/entry.txt", 0o644);
